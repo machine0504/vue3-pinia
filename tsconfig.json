@@ -1,0 +1,43 @@
+{
+    "compilerOptions": {
+        "target": "ES2020", // 编译目标
+        "useDefineForClassFields": true,
+        "module": "ESNext", // 模块系统
+        "moduleResolution": "bundler", // 模块解析方式
+        "baseUrl": ".", // 解析非相对模块的基准目录
+        "strict": true, // 开启严格类型检查（推荐）
+        "jsx": "preserve",
+        "sourceMap": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "esModuleInterop": true,
+        "lib": [
+            "ES2020",
+            "DOM",
+            "DOM.Iterable"
+        ],
+        "skipLibCheck": true,
+        // 路径别名（和 vite.config.js 保持一致）
+        "paths": {
+            "@/*": ["./src/renderer/*"]
+        },
+        "types": [
+            "vite/client", "electron","element-plus/global"
+        ], // 新增：Element Plus 全局类型
+    },
+    "include": [
+        "src/renderer/**/*.ts",
+        "src/renderer/**/*.d.ts",
+        "src/renderer/**/*.tsx",
+        "src/renderer/**/*.vue",
+        "src/renderer/store/index.js",
+        "src/main/**/*.ts",
+        "src/renderer/types/auto-imports.d.ts",
+        "src/renderer/types/components.d.ts"
+    ],
+    "references": [
+        {
+            "path": "./tsconfig.node.json"
+        }
+    ]
+}

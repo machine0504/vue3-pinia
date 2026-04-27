@@ -1,0 +1,30 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.example.app
+productName: My Vue3 Project
+copyright: Copyright © 2026 buddy
+asar: true
+compression: maximum
+files:
+  - filter:
+      - dist/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - ia32
+  icon: src/renderer/assets/icon.ico
+mac:
+  target: zip
+  icon: src/renderer/assets/icon.icns
+linux:
+  target: AppImage
+  icon: src/renderer/assets/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+electronVersion: 29.4.6
